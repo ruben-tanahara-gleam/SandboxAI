@@ -1,0 +1,45 @@
+<Project>
+  <!-- General Build Settings -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AnalysisLevel>latest-Recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);S100;S101</WarningsAsErrors> 
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- This tells every project to include the analyzer -->
+    <PackageReference Include="SonarAnalyzer.CSharp">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Security & Modern Features -->
+  <PropertyGroup>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <NoWarn>$(NoWarn);1591</NoWarn> 
+  </PropertyGroup>
+
+  <!-- Global Package Metadata (Useful for NuGet & internal tooling) -->
+  <PropertyGroup>
+    <Authors>Ruben Tanahara</Authors>
+    <Company></Company>
+    <Copyright>© 2026 Ruben Tanahara</Copyright>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>SandboxAI</PackageId>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- Performance Optimizations -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishTrimmed>true</PublishTrimmed> <!-- Removes unused code for smaller binaries -->
+    <IsAotCompatible>true</IsAotCompatible> <!-- Ensures code is ready for Native AOT -->
+  </PropertyGroup>
+</Project>

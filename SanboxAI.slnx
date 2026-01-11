@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SandboxAI.Client/SandboxAI.Client.csproj" />
+    <Project Path="src/SandboxAI.RAG/SandboxAI.RAG.csproj" />
+  </Folder>
+</Solution>
